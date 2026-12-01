@@ -4,6 +4,8 @@ import logging
 from pathlib import Path
 from dotenv import load_dotenv
 
+load_dotenv()
+
 
 class Config:
     LOGGING_LEVEL = logging.INFO
@@ -16,3 +18,7 @@ class DatabaseVariables:
     HOST = os.getenv('HOST')
     PORT = os.getenv('PORT')
     DATABASE = os.getenv('DATABASE')
+
+    @classmethod
+    def database_url(cls):
+        return f'postgresql+asyncpg://{cls.USER}:{cls.PASSWORD}@{cls.HOST}:{cls.PORT}/{cls.DATABASE}'

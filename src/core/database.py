@@ -1,14 +1,12 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.ext.asyncio import create_async_engine
-from sqlalchemy.orm import sessionmaker, declarative_base
+from sqlalchemy.orm import sessionmaker
 
 from src.core.config import DatabaseVariables as DBV
 
 
-DATABASE_URL = f'postgresql+asyncpg://{DBV.USER}:{DBV.PASSWORD}@{DBV.HOST}:{DBV.PORT}/{DBV.DATABASE}'
+engine = create_async_engine(DBV.database_url(), echo=True)
 
-
-engine = create_async_engine(DATABASE_URL, echo=True)
 
 async_session = sessionmaker(
     engine, class_=AsyncSession, expire_on_commit=False

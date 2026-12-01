@@ -4,7 +4,7 @@ from logging.config import fileConfig
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
-from src.core.database import Base
+from src.models.base import BaseModel
 from src.models import user
 from src.core.config import DatabaseVariables as DBV
 
@@ -15,7 +15,7 @@ from alembic import context
 config = context.config
 config.set_main_option(
     "sqlalchemy.url",
-    f"postgresql+asyncpg://{DBV.USER}:{DBV.PASSWORD}@{DBV.HOST}:{DBV.PORT}/{DBV.DATABASE}"
+    DBV.database_url()
 )
 
 # Interpret the config file for Python logging.
@@ -27,7 +27,7 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
-target_metadata = Base.metadata
+target_metadata = BaseModel.metadata
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
