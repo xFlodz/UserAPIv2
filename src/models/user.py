@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Boolean
+from sqlalchemy import Column, String, Boolean, Integer
 from src.models.base import BaseModel
 
 
@@ -9,10 +9,9 @@ class User(BaseModel):
     name = Column(String, nullable=False)
     surname = Column(String, nullable=False)
 
-    role = Column(String, nullable=False)
+    role = Column(Integer, nullable=False)
     phone = Column(String, nullable=False)
     telegram_id = Column(String, nullable=False)
-    image = Column(String, nullable=False)
     is_approved = Column(Boolean, nullable=False)
     image_path = Column(String, nullable=False)
 
