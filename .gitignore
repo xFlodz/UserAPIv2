@@ -2,6 +2,9 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+certs/private.pem
+certs/public.pem
+
 .poetry/
 
 .idea/

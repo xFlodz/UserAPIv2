@@ -1,7 +1,7 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.core.exceptions import UserAlreadyExistsError
-from src.core.security import hash_password
+from src.utils.security import hash_password
 from src.models.user import User
 from src.repositories.user import UserRepository
 from src.schemas.user import UserRegisterRequest, UserCreate
